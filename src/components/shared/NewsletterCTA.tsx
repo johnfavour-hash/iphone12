@@ -1,4 +1,4 @@
-import { Box, Container, VStack, Text, HStack, Input, Button, Heading } from "@chakra-ui/react";
+import { Box, Container, VStack, HStack, Input, Button, Heading } from "@chakra-ui/react";
 import { useState } from "react";
 import { toaster } from "../ui/toaster";
 

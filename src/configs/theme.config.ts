@@ -34,8 +34,8 @@ const config = defineConfig({
             },
 
             fonts: {
-                heading: { value: "'Outfit', sans-serif" },
-                body: { value: "'Outfit', sans-serif" },
+                heading: { value: "'Poppins', sans-serif" },
+                body: { value: "'Poppins', sans-serif" },
             },
         },
         semanticTokens: {
