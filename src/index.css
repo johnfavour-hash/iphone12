@@ -1,0 +1,23 @@
+:root {
+  /* Legacy Palette */
+  --theme-palette-color-1: #5B38ED;
+  --theme-palette-color-2: #4928cf;
+  --theme-palette-color-3: #4d5d6d;
+  --theme-palette-color-4: #111518;
+  --theme-palette-color-5: #E7EBEE;
+  --theme-palette-color-6: #F3F5F7;
+  --theme-palette-color-7: #FBFBFC;
+  --theme-palette-color-8: #ffffff;
+
+  /* Theme Constraints */
+  --theme-normal-container-max-width: 1290px;
+  --theme-content-vertical-spacing: 60px;
+}
+
+body {
+  background-color: var(--theme-palette-color-4);
+  color: var(--theme-palette-color-8);
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  padding: 0;
+}

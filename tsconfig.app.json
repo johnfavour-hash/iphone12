@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client","node"],
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      // "@/*": ["./src/*"],
+      "@configs/*": ["./src/configs/*"],
+      "@app/*": ["./src/app/*"],
+      "@stores/*": ["./src/stores/*"],
+      "@schemas/*": ["./src/schemas/*"],
+      "@components/*": ["./src/components/*"],
+      "@forms/*": ["./src/forms/*"],
+      "@pages/*": ["./src/app/pages/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@type/*": ["./src/types/*"],
+      "@services/*": ["./src/services/*"],
+      "@routes/*": ["src/routes/*"],
+      "compositions/*": ["./src/components/*"]
+    },
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"],
+  "exclude": [
+    "src/components/ui/rich-text-editor-control.tsx",
+    "src/components/ui/rich-text-editor.tsx",
+    "src/components/ui/rich-text-editor-context.tsx"
+  ]
+}
