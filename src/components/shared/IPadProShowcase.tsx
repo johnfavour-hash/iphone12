@@ -8,111 +8,133 @@ export const IPadProShowcase = () => {
       py={{ base: "16", md: "24" }}
       bg="#0f1115"
     >
-      <Container maxW="1200px">
-        <Flex
-          direction={{ base: "column-reverse", md: "row" }}
-          gap={{ base: "10", md: "0" }}
-          align="center"
+      <Container maxW="1340px" maxH={"5000PX"}>
+        <Box
+          bg="#0f1115"
+          borderRadius="32px"
+          p={{ base: "12", md: "70" }}
+          overflow="hidden"
+          position="relative"
         >
-          {/* Left — iPad Image with floating badge */}
-          <Box
-            flex="1.2"
-            position="relative"
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
+          <Flex
+            direction={{ base: "column-reverse", md: "row" }}
+            gap={{ base: "15", md: "0" }}
+            align="center"
+            justify="space-between"
           >
-            <Image
-              src="/images/home-page-cta-ipad-300x240.webp"
-              alt="iPad Pro"
-              maxW={{ base: "90%", md: "110%" }}
-              h="auto"
-              filter="drop-shadow(0 40px 80px rgba(0,0,0,0.7))"
-              transition="transform 0.6s ease"
-              _hover={{ transform: "scale(1.03)" }}
-            />
-
-            {/* Floating "Super Powerful Chip" badge */}
+            {/* Left — iPad Image with floating badge */}
             <Box
-              position="absolute"
-              bottom="28%"
-              left="30%"
-              bg="rgba(20, 20, 30, 0.75)"
-              backdropFilter="blur(12px)"
-              border="1px solid rgba(255,255,255,0.12)"
-              borderRadius="8px"
-              px="4"
-              py="3"
-              maxW="190px"
-              pointerEvents="none"
+              flex="2.7"
+              position="relative"
+              display="flex"
+              justifyContent="center"
+              alignItems="center"
+              zIndex="1"
             >
-              <Text
-                color="white"
-                fontSize="11px"
-                fontWeight="800"
-                mb="1"
-                letterSpacing="0.01em"
+              <Image
+                src="/images/home-page-cta-ipad-300x240.webp"
+                alt="iPad Pro"
+                maxW="2000px"
+                maxH="1200px"
+                h="auto"
+                filter="drop-shadow(0 40px 100px rgba(0,0,0,0.9))"
+                transform={{ md: "translateX(-60px) scale(2.3)" }}
+                transition="transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)"
+                
+              />
+
+              {/* Floating "Super Powerful Chip" badge */}
+              <Box
+        
+                position="absolute"
+                 maxW="270px"
+                maxH="3900px"
+                bottom="28%"
+                left="24%"
+                bg="rgba(255, 255, 255, 0.05)"
+                backdropFilter="blur(20px)"
+                border="1px solid rgba(255,255,255,0.1)"
+                borderRadius="12px"
+                px="9"
+                py="7"
+               
+                pointerEvents="none"
               >
-                Super Powerful Chip
-              </Text>
-              <Text color="rgba(255,255,255,0.55)" fontSize="9px" lineHeight="1.5">
-                Pellentesque pulvinar habitant morbi tristique maecenas.
-              </Text>
+                <Text
+                  color="white"
+                  fontSize="12px"
+                  fontWeight="800"
+                  mb="1"
+                  letterSpacing="0.05em"
+                  textTransform="uppercase"
+                >
+                  Super Powerful Chip
+                </Text>
+                <Text color="rgba(255,255,255,0.4)" fontSize="10px" lineHeight="3.9">
+                  Pellentesque pulvinar habitant morbi tristique maecenas.
+                </Text>
+              </Box>
             </Box>
-          </Box>
 
-          {/* Right — Text Content */}
-          <VStack
-            gap="6"
-            align={{ base: "center", md: "flex-start" }}
-            flex="1"
-            textAlign={{ base: "center", md: "left" }}
-            pl={{ base: "0", md: "10" }}
-          >
-            <Stack gap="2">
-              <Text color="rgba(255,255,255,0.5)" fontSize="13px" fontWeight="600">
-                From $1099
-              </Text>
-              <Heading
-                as="h2"
-                fontSize={{ base: "56px", md: "80px" }}
-                fontWeight="800"
-                lineHeight="1"
-                color="white"
-                letterSpacing="-0.03em"
-              >
-                iPad Pro
-              </Heading>
-            </Stack>
-
-            <Stack gap="0">
-              <Text color="rgba(255,255,255,0.55)" fontSize="sm" lineHeight="1.8">
-                Libero nunc consequat interdum
-              </Text>
-              <Text color="rgba(255,255,255,0.55)" fontSize="sm" lineHeight="1.8">
-                Varius sitamet mattis vulputate
-              </Text>
-              <Text color="rgba(255,255,255,0.55)" fontSize="sm" lineHeight="1.8">
-                Ultricies mieget mauris pharetra
-              </Text>
-            </Stack>
-
-            <Button
-              variant="outline"
-              color="white"
-              borderColor="rgba(255,255,255,0.5)"
-              borderRadius="4px"
-              px="10"
-              h="11"
-              fontSize="sm"
-              fontWeight="700"
-              _hover={{ bg: "rgba(255,255,255,0.08)", borderColor: "white" }}
-              transition="all 0.2s"
+            {/* Right — Text Content */}
+            <VStack
+              gap="8"
+              align={{ base: "center", md: "flex-start" }}
+              flex="1"
+              textAlign={{ base: "center", md: "left" }}
+              pl={{ base: "0", md: "12" }}
+              zIndex="2"
             >
-              Buy Now
-            </Button>
-          </VStack>
-        </Flex>
+              <Stack gap="3">
+                <Text
+                  color="rgba(255,255,255,0.4)"
+                  fontSize="sm"
+                  fontWeight="700"
+                  letterSpacing="0.1em"
+                  textTransform="uppercase"
+                >
+                  From $1099
+                </Text>
+                <Heading
+                  as="h2"
+                  fontSize={{ base: "6xl", md: "90px" }}
+                  fontWeight="800"
+                  lineHeight="0.9"
+                  color="white"
+                  letterSpacing="-0.04em"
+                >
+                  iPad Pro
+                </Heading>
+              </Stack>
+
+              <Text
+                color="rgba(255,255,255,0.5)"
+                fontSize="lg"
+                lineHeight="1.6"
+                maxW="400px"
+              >
+                Libero nunc consequat interdum varius sitamet mattis vulputate ultricies mieget mauris pharetra.
+              </Text>
+
+              <Button
+                variant="outline"
+                color="white"
+                borderColor="rgba(255,255,255,0.3)"
+                borderRadius="8px"
+                px="12"
+                h="14"
+                fontSize="sm"
+                fontWeight="800"
+                textTransform="uppercase"
+                letterSpacing="0.1em"
+                _hover={{ bg: "white", color: "black", borderColor: "white" }}
+                transition="all 0.3s"
+              >
+                Buy Now
+              </Button>
+            </VStack>
+          </Flex>
+        </Box>
       </Container>
     </Box>
   );

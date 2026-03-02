@@ -1,15 +1,21 @@
 import ToasterReseter from "@components/shared/ToasterReseter";
 import { Toaster } from "@components/ui/toaster";
+import { Header } from "@components/shared/Header";
+import { SearchModal } from "@components/shared/SearchModal";
+import { AuthModal } from "@components/shared/AuthModal";
 import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 
 const RootLayout = () => {
     return <>
+        <Header />    
         <Suspense fallback={null}>
             <Outlet />
         </Suspense>
-        <Toaster /> {/* global toast notifications */}
-        <ToasterReseter /> {/* reset toast notifications */}
+        <SearchModal />
+        <AuthModal />
+        <Toaster />
+        <ToasterReseter />
     </>
 }
 

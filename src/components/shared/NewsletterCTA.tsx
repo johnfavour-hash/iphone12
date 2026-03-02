@@ -46,7 +46,7 @@ export const NewsletterCTA = () => {
       as="section"
       id="newsletter-cta"
       py={{ base: "80px", md: "110px" }}
-      bg="#111111"
+      bg="#1f2937"
       color="white"
     >
       <Container maxW="1200px">
@@ -54,7 +54,7 @@ export const NewsletterCTA = () => {
           <Heading
             as="h2"
             fontSize={{ base: "32px", md: "42px" }}
-            fontWeight="800"
+            fontWeight="670"
             lineHeight="1.2"
             textAlign="center"
             letterSpacing="-0.02em"
@@ -63,7 +63,7 @@ export const NewsletterCTA = () => {
           </Heading>
 
           <Box as="form" onSubmit={handleSubscribe} w="full" maxW="640px" mt="2">
-            <HStack gap="3">
+            <Box display={{ base: "flex", md: "block" }} flexDirection="column" gap="3">
               <Input
                 type="email"
                 placeholder="Your Email Address *"
@@ -71,12 +71,12 @@ export const NewsletterCTA = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 bg="black"
                 border="none"
-                h="14"
-                px="6"
-                fontSize="14px"
+                h={{ base: 12, md: 14 }}
+                px={{ base: 4, md: 6 }}
+                fontSize={{ base: "14px", md: "15px" }}
                 fontWeight="500"
                 borderRadius="4px"
-                _placeholder={{ color: "gray.600" }}
+                _placeholder={{ color: "gray.400" }}
                 _focus={{ boxShadow: "none" }}
               />
               <Button
@@ -85,17 +85,18 @@ export const NewsletterCTA = () => {
                 bg="#6366f1"
                 color="white"
                 _hover={{ bg: "#4f46e5" }}
-                px="10"
-                h="14"
+                px={{ base: 6, md: 10 }}
+                h={{ base: 12, md: 14 }}
                 fontWeight="800"
-                fontSize="xs"
+                fontSize={{ base: "xs", md: "xs" }}
                 letterSpacing="0.1em"
                 textTransform="uppercase"
                 borderRadius="4px"
+                w={{ base: "full", md: "auto" }}
               >
                 SUBSCRIBE
               </Button>
-            </HStack>
+            </Box>
           </Box>
         </VStack>
       </Container>

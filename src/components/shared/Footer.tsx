@@ -1,4 +1,4 @@
-import { Box, Container, SimpleGrid, VStack, HStack, Text, Link } from "@chakra-ui/react";
+import { Box, Container, SimpleGrid, VStack, HStack, Text, Link, Image } from "@chakra-ui/react";
 import { Facebook, Twitter, Linkedin } from "lucide-react";
 
 export const Footer = () => {
@@ -15,12 +15,9 @@ export const Footer = () => {
         <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} gap="12" mb="20">
           {/* Column 1: Brand & Social */}
           <VStack gap="8" align="flex-start">
-            <HStack gap="2">
-              <Box bg="white" w="2.5" h="5" borderRadius="1px" />
-              <Box color="white" fontWeight="800" fontSize="2xl" letterSpacing="-0.03em">
-                Gadgets
-              </Box>
-            </HStack>
+            <Link href="/" cursor="pointer" display="block">
+              <Image src="/images/logo-light.svg" alt="Gadgets Logo" h="30px" w="auto" />
+            </Link>
             <Text
               color="rgba(255, 255, 255, 0.45)"
               fontSize="14px"
@@ -32,9 +29,8 @@ export const Footer = () => {
             </Text>
             <HStack gap="3">
               {[Facebook, Twitter, Linkedin].map((Icon, i) => (
-                <Box
+                <Link
                   key={i}
-                  as="a"
                   href="#"
                   bg="white"
                   color="#111111"
@@ -48,11 +44,10 @@ export const Footer = () => {
                   transition="all 0.2s"
                 >
                   <Icon size={16} strokeWidth={2.5} />
-                </Box>
+                </Link>
               ))}
               {/* Custom 'M' Icon for Medium */}
-              <Box
-                as="a"
+              <Link
                 href="#"
                 bg="white"
                 color="#111111"
@@ -66,7 +61,7 @@ export const Footer = () => {
                 transition="all 0.2s"
               >
                 <Text fontWeight="900" fontSize="14px">M</Text>
-              </Box>
+              </Link>
             </HStack>
           </VStack>
 

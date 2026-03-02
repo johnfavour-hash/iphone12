@@ -1,4 +1,4 @@
-import { Box, Container, Heading, Text, SimpleGrid, Image, Flex } from "@chakra-ui/react";
+import { Box, Container, Heading, Text, SimpleGrid, Image, Flex, type SystemStyleObject } from "@chakra-ui/react";
 
 export const TopCategories = () => {
   return (
@@ -20,6 +20,7 @@ export const TopCategories = () => {
             image="/images/category-laptops.webp"
             imgSize="90%"
             imgJustify="flex-start"
+            _hover={{ bg: "#ffc34d" }}
           />
 
           {/* Drones */}
@@ -28,8 +29,11 @@ export const TopCategories = () => {
             title="Drones"
             count="28"
             image="/images/category-drones-2.webp"
+            imgAlign="center"
+            imgLeft="2%"
             isHorizontal
-            // imgJustify="flex-end"
+            _hover={{ bg: "#633af3" }}
+          // imgJustify="flex-end"
           />
 
           {/* Smartphones */}
@@ -38,6 +42,10 @@ export const TopCategories = () => {
             title="Smartphones"
             count="273"
             image="/images/category-phones.webp"
+            imgSize="80%"
+            imgAlign="flex-end"
+            imgBottom="-3%"
+            _hover={{ bg: "#148a7b" }}
           />
 
           {/* Gaming */}
@@ -46,7 +54,12 @@ export const TopCategories = () => {
             title="Gaming"
             count="25"
             image="/images/category-gaming.webp"
+            imgSize="50%"
             imgJustify="flex-end"
+            imgAlign="flex-end"
+            imgRight="-15%"
+            imgBottom="2%"
+            _hover={{ bg: "#2d2d2d" }}
           />
         </SimpleGrid>
       </Container>
@@ -61,7 +74,13 @@ const CategoryCard = ({
   gridArea,
   isHorizontal = false,
   imgSize = "70%",
+  imgHeight,
   imgJustify = "center",
+  imgAlign = "center",
+  imgBottom,
+  imgRight,
+  imgLeft,
+  _hover: customHover = {},
 }: {
   title: string;
   count: string;
@@ -69,7 +88,13 @@ const CategoryCard = ({
   gridArea?: object;
   isHorizontal?: boolean;
   imgSize?: string;
+  imgHeight?: string;
   imgJustify?: string;
+  imgAlign?: string;
+  imgBottom?: string;
+  imgRight?: string;
+  imgLeft?: string;
+  _hover?: SystemStyleObject;
 }) => {
   return (
     <Box
@@ -79,37 +104,61 @@ const CategoryCard = ({
       p="8"
       position="relative"
       overflow="hidden"
-      transition="all 0.3s"
       cursor="pointer"
       role="group"
-      _hover={{ transform: "translateY(-5px)", boxShadow: "0 20px 40px rgba(0,0,0,0.05)" }}
+      transition="none !important"
+      _hover={{
+        boxShadow: "0 20px 40px rgba(0,0,0,0.05)",
+        "& h2": {
+          color: "white",
+        },
+        "& p": {
+          color: "gray.50",
+        },
+        ...customHover,
+      }}
     >
       <Flex direction="column" h="full" justify="space-between">
         <Box zIndex="2" position="relative">
-          <Heading fontSize="xl" fontWeight="800" color="black">
+          <Heading
+            fontSize="xl"
+            fontWeight="800"
+            color="black"
+            _groupHover={{ color: "white !important" }}
+          >
             {title}
           </Heading>
-          <Text fontSize="xs" fontWeight="700" color="gray.400" mt="1">
-            {count} Products
+          <Text
+            fontSize="xs"
+            fontWeight="400"
+            color="gray.400"
+            mt="1"
+            _groupHover={{ color: "gray.300" }}
+          >
+            {count}
           </Text>
         </Box>
 
         <Flex
           justify={imgJustify}
-          align="center"
+          align={imgAlign}
           h="full"
           w="full"
-          position={isHorizontal ? "absolute" : "relative"}
-          right={isHorizontal ? "-10%" : "0"}
-          bottom={isHorizontal ? "0" : "auto"}
+          position="absolute"
+          left={imgLeft || (isHorizontal ? "auto" : "0")}
+          right={imgRight || (isHorizontal ? "-10%" : "0")}
+          bottom={imgBottom || (isHorizontal ? "0" : "auto")}
+          pointerEvents="none"
+
         >
           <Image
             src={image}
             alt={title}
             maxW={imgSize}
+            h={imgHeight}
             objectFit="contain"
-            transition="transform 0.5s"
-            _groupHover={{ transform: "scale(1.1)" }}
+            transition="none"
+
           />
         </Flex>
       </Flex>

@@ -1,4 +1,3 @@
-import { Header } from "@components/shared/Header";
 import { HeroSection } from "@components/shared/HeroSection";
 
 import { TopCategories } from "@components/shared/ProductsCategories";
@@ -14,7 +13,6 @@ import { Footer } from "@components/shared/Footer";
 const HomePage = () => {
     return (
         <>
-            <Header />
             <HeroSection />
 
             <TopCategories />
@@ -25,7 +23,6 @@ const HomePage = () => {
             <HighlightsSection />
             <BlogNews />
             <NewsletterCTA />
-            <Footer />
         </>
     );
 };

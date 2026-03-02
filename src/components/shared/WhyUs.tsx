@@ -34,19 +34,42 @@ export const WhyUs = () => {
                             bg="#f8f9fa"
                             borderRadius="16px"
                             p="8"
-                            transition="all 0.3s"
                             cursor="default"
-                            _hover={{ boxShadow: "0 12px 30px rgba(0,0,0,0.06)", transform: "translateY(-4px)" }}
+                            role="group"
+                            _hover={{
+                                bg: "#633af3",
+                                "& h3, & div": {
+                                    color: "white !important",
+                                    bg: "transparent",
+                                }
+                            }}
                         >
                             <Stack gap="3">
-                                <Heading as="h3" fontSize="md" fontWeight="800" color="black">
+                                <Heading
+                                    as="h3"
+                                    fontSize="md"
+                                    fontWeight="620"
+                                    color="black"
+                                    _groupHover={{ color: "white !important" }}
+                                >
                                     {f.rank} {f.title}
                                 </Heading>
 
                                 {/* Accent line */}
-                                <Box w="24px" h="4px" bg="gray.200" borderRadius="full" />
+                                <Box
+                                    w="26px"
+                                    h="1.7px"
+                                    bg="gray.200"
+                                    borderRadius="full"
+                                    _groupHover={{ bg: "gray.210" }}
+                                />
 
-                                <Text fontSize="sm" color="gray.500" lineHeight="2.9">
+                                <Text
+                                    fontSize="sm"
+                                    color="gray.400"
+                                    lineHeight="2.2"
+                                    _groupHover={{ color: "white !important" }}
+                                >
                                     {f.desc}
                                 </Text>
                             </Stack>
