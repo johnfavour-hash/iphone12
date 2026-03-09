@@ -63,7 +63,7 @@ export const NewsletterCTA = () => {
           </Heading>
 
           <Box as="form" onSubmit={handleSubscribe} w="full" maxW="640px" mt="2">
-            <Box display={{ base: "flex", md: "block" }} flexDirection="column" gap="3">
+            <HStack gap="3">
               <Input
                 type="email"
                 placeholder="Your Email Address *"
@@ -71,9 +71,9 @@ export const NewsletterCTA = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 bg="black"
                 border="none"
-                h={{ base: 12, md: 14 }}
-                px={{ base: 4, md: 6 }}
-                fontSize={{ base: "14px", md: "15px" }}
+                h="14"
+                px="6"
+                fontSize="15px"
                 fontWeight="500"
                 borderRadius="4px"
                 _placeholder={{ color: "gray.400" }}
@@ -85,18 +85,17 @@ export const NewsletterCTA = () => {
                 bg="#6366f1"
                 color="white"
                 _hover={{ bg: "#4f46e5" }}
-                px={{ base: 6, md: 10 }}
-                h={{ base: 12, md: 14 }}
+                px="10"
+                h="14"
                 fontWeight="800"
-                fontSize={{ base: "xs", md: "xs" }}
+                fontSize="xs"
                 letterSpacing="0.1em"
                 textTransform="uppercase"
                 borderRadius="4px"
-                w={{ base: "full", md: "auto" }}
               >
                 SUBSCRIBE
               </Button>
-            </Box>
+            </HStack>
           </Box>
         </VStack>
       </Container>

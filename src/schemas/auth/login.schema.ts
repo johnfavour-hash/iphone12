@@ -6,7 +6,7 @@ export const LoginSchema = z.object({
         .email("Invalid email address"),
     password: z.string()
         .min(6, "Password must be at least 6 characters long"),
-    rememberMe: z.boolean().optional().default(false),
+    rememberMe: z.boolean().default(false),
 });
 
 export type LoginFormData = z.infer<typeof LoginSchema>;

@@ -15,19 +15,19 @@ export const FeaturedProducts = ({ title = "Featured Products" }: { title?: stri
     <Box as="section" bg="white" py="20" id="featured-products">
       <Container maxW="1200px">
         {/* Header */}
-        <Flex direction={{ base: "column", md: "row" }} justify="space-between" align={{ base: "flex-start", md: "flex-end" }} gap={{ base: 6, md: 0 }} mb="12">
+        <Flex justify="space-between" align="flex-end" mb="12">
           <Box>
-            <Heading as="h2" fontSize={{ base: "2xl", md: "3xl" }} fontWeight="640" color="black" mb="1">
+            <Heading as="h2" fontSize="3xl" fontWeight="640" color="black" mb="1">
               {title}
             </Heading>
-            <Text color="gray.500" fontSize={{ base: "sm", md: "sm" }} fontWeight="400" >
+            <Text color="gray.500" fontSize="sm" fontWeight="400" >
               Feugiat pretium nibh ipsum consequat commodo.
             </Text>
           </Box>
           <Button
             variant="outline"
-            size={{ base: "md", md: "xl" }}
-            fontSize={{ base: "xs", md: "6xs" }}
+            size="xl"
+            fontSize="6xs"
             fontWeight="450"
             borderRadius="4px"
             px="6"
@@ -40,7 +40,7 @@ export const FeaturedProducts = ({ title = "Featured Products" }: { title?: stri
         </Flex>
 
         {/* Grid */}
-        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: 6, md: 4 }}>
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap="4">
           {products.map((product, index) => (
             <ProductCard key={index} {...product} />
           ))}
@@ -63,7 +63,7 @@ const ProductCard = ({ name, price, category, img }: {
         <Box
           bg="#f1f3f5"
           borderRadius="15px"
-          h={{ base: "240px", md: "300px" }}
+          h="300px"
           display="flex"
           alignItems="center"
           justifyContent="center"
@@ -74,7 +74,7 @@ const ProductCard = ({ name, price, category, img }: {
           <Image
             src={img}
             alt={name}
-            maxW={{ base: "320px", md: "390px" }}
+            maxW="390px"
             objectFit="contain"
             transition="transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)"
             _hover={{ transform: "scale(1.09)" }}
@@ -97,16 +97,14 @@ const ProductCard = ({ name, price, category, img }: {
         <Box pt="2">
           <Button
             size="xs"
-            variant="outline"
             color="black"
-
-            bg={"gray.200"}
-            fontWeight="500"
-            fontSize="14px"
+            bg="#f1f3f5"
+            fontWeight="700"
+            fontSize="12px"
             borderRadius="4px"
             px="4"
-            h="12"
-            mb={"3"}
+            h="10"
+            mb="3"
             _hover={{ bg: "#633af3", color: "white" }}
           >
             Add to cart

@@ -8,7 +8,6 @@ import { BlogNews } from "@components/shared/BlogNews";
 import { HighlightsSection } from "@components/shared/HighlightsSection";
 import { WhyUs } from "@components/shared/WhyUs";
 import { NewsletterCTA } from "@components/shared/NewsletterCTA";
-import { Footer } from "@components/shared/Footer";
 
 const HomePage = () => {
     return (

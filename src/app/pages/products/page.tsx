@@ -1,10 +1,9 @@
 import { Box, Container, Heading, SimpleGrid, Image, VStack, HStack, Text, Button, Flex, chakra } from "@chakra-ui/react";
-import { Link } from "react-router-dom";
-import { Footer } from "@components/shared/Footer";
-import { useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useMemo, useState, useEffect } from "react";
 import type { ChangeEvent } from "react";
-import { useEffect } from "react";
 import { useUIStore } from "@stores/ui.store";
+import { useCartStore } from "@stores/cart.store";
 
 interface Product {
   id: string;
@@ -29,8 +28,29 @@ const products: Product[] = [
 
 
 
+const ChakraSelect = chakra("select");
+
 // Card UI copied from FeaturedProducts for exact look/hover
 const ProductCard = ({ product }: { product: Product }) => {
+  const navigate = useNavigate();
+  const [isAdding, setIsAdding] = useState(false);
+  const [isAdded, setIsAdded] = useState(false);
+
+  const handleAddToCart = () => {
+    if (isAdded) {
+      navigate("/cart");
+      return;
+    }
+
+    setIsAdding(true);
+    // Simulate slight network delay for premium feel
+    setTimeout(() => {
+      useCartStore.getState().addItem({ ...product, qty: 1 });
+      setIsAdding(false);
+      setIsAdded(true);
+    }, 1200);
+  };
+
   return (
     <Box cursor="pointer" role="group">
       <Link to={`/products/${product.id}`}>
@@ -68,19 +88,22 @@ const ProductCard = ({ product }: { product: Product }) => {
         </Text>
         <Box pt="2">
           <Button
+            onClick={handleAddToCart}
+            loading={isAdding}
+            loadingText="Add to cart"
+            spinnerPlacement="end"
             size="xs"
-            variant="outline"
-            color="black"
-            bg={"gray.200"}
-            fontWeight="500"
-            fontSize="14px"
+            color={isAdded ? "white" : "black"}
+            bg={isAdded ? "#633af3" : "#f1f3f5"}
+            fontWeight="700"
+            fontSize="12px"
             borderRadius="4px"
             px="4"
             h="12"
-            mb={"3"}
+            mb="3"
             _hover={{ bg: "#633af3", color: "white" }}
           >
-            Add to cart
+            {isAdded ? "View cart" : "Add to cart"}
           </Button>
         </Box>
       </VStack>
@@ -91,7 +114,6 @@ const ProductCard = ({ product }: { product: Product }) => {
 export default function ProductsPage() {
   const [sortBy, setSortBy] = useState("default");
   const { setHeaderVariant } = useUIStore();
-  const ChakraSelect = chakra("select");
 
   useEffect(() => {
     setHeaderVariant("light");
@@ -113,22 +135,25 @@ export default function ProductsPage() {
     <Box bg="white" position="relative">
       {/* Dark backdrop behind transparent navbar */}
       <Box position="absolute" top="0" left="0" w="full" h="120px" bg="#0b0e11" zIndex="0" />
-      <Box bg="#0b0e11" color="white" pt={{ base: "32", md: "40" }} pb={{ base: "20", md: "28" }}>
+      <Box bg="#0b0e11" color="white" pt="40" pb="28">
         <Container maxW="1300px">
           <HStack justify="center" fontSize="10px" fontWeight="800" letterSpacing="widest" mb="4" color="gray.500">
             <Text>HOME</Text>
             <Text>/</Text>
             <Text color="white">PRODUCTS</Text>
           </HStack>
-          <Heading fontSize={{ base: "3xl", md: "6xl" }} fontWeight="700" textAlign="center" mt="10">Products</Heading>
+          <Heading fontSize="6xl" fontWeight="700" textAlign="center" mt="10">Products</Heading>
         </Container>
       </Box>
       <Container maxW="1200px" py="12">
-        <Flex direction={{ base: "column", md: "row" }} justify="space-between" align={{ base: "flex-start", md: "center" }} gap={{ base: 4, md: 0 }} mb="12">
-          <Text fontSize={{ base: "12px", md: "13px" }} fontWeight="400" color="gray.400">
+        <Flex justify="space-between" align="center" mb="12">
+          <chakra.label htmlFor="sortSelect" fontSize="13px" fontWeight="400" color="gray.400">
             SHOWING ALL 9 RESULTS
-          </Text>
+          </chakra.label>
           <ChakraSelect
+            id="sortSelect"
+            title="Sort by"
+            aria-label="Sort by"
             value={sortBy}
             onChange={(e: ChangeEvent<HTMLSelectElement>) => setSortBy(e.target.value)}
             fontSize="sm"
@@ -158,7 +183,6 @@ export default function ProductsPage() {
           ))}
         </SimpleGrid>
       </Container>
-      <Footer />
     </Box>
   );
 }

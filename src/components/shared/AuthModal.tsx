@@ -27,8 +27,7 @@ export const AuthModal = () => {
     const [view, setView] = useState<AuthView>("login");
 
     // Login Form
-    type LoginFormOptional = Omit<LoginForm, "rememberMe"> & { rememberMe?: boolean };
-    const loginForm = useForm<LoginFormOptional>({
+    const loginForm = useForm<LoginForm>({
         resolver: zodResolver(LoginSchema),
         defaultValues: {
             email: "",
@@ -119,7 +118,7 @@ export const AuthModal = () => {
                     onClick={(e) => e.stopPropagation()}
                 >
                     {view === "login" ? (
-                        <form onSubmit={loginForm.handleSubmit((data) => onLoginSubmit({ ...data, rememberMe: data.rememberMe ?? false } as LoginForm))}>
+                        <form onSubmit={loginForm.handleSubmit((data) => onLoginSubmit(data as LoginForm))}>
                             <VStack gap="8" align="stretch">
                                 {/* Email Field */}
                                 <VStack align="flex-start" gap="2">

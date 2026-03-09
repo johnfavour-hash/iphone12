@@ -40,7 +40,7 @@ export const WhyUs = () => {
                                 bg: "#633af3",
                                 "& h3, & div": {
                                     color: "white !important",
-                                    bg: "transparent",
+                                    bg: (theme) => theme.colors.transparent, // specifically for the accent box bg
                                 }
                             }}
                         >

@@ -1,5 +1,4 @@
 import { Box, Container, Heading, Text, VStack, HStack, Image, Button, SimpleGrid, Flex } from "@chakra-ui/react";
-import { Footer } from "@components/shared/Footer";
 import { useEffect, useState } from "react";
 import { useUIStore } from "@stores/ui.store";
 
@@ -15,16 +14,16 @@ export default function AboutPage() {
   return (
     <Box bg="white" position="relative">
       {/* Dark backdrop behind transparent navbar */}
-      <Box position="absolute" top="0" left="0" w="full" h={{ base: "140px", md: "190px" }} bg="#0b0e11" zIndex="0" />
+      <Box position="absolute" top="0" left="0" w="full" h="190px" bg="#0b0e11" zIndex="0" />
       {/* Header Section */}
-      <Box bg="#0b0e11" color="white" pt={{ base: "40", md: "56" }} pb={{ base: "24", md: "40" }}>
+      <Box bg="#0b0e11" color="white" pt="56" pb="40">
         <Container maxW="1300px">
           <Flex justify="center" fontSize="10px" fontWeight="800" letterSpacing="widest" mb="4" opacity="0.6">
             <Text>HOME</Text>
             <Text>/</Text>
             <Text color="white" opacity="1">ABOUT US</Text>
           </Flex>
-          <Heading fontSize={{ base: "3xl", md: "6xl" }} fontWeight="800" textAlign="center">About Us</Heading>
+          <Heading fontSize="6xl" fontWeight="800" textAlign="center">About Us</Heading>
         </Container>
       </Box>
 
@@ -32,7 +31,7 @@ export default function AboutPage() {
       <Box position="relative">
         <Container maxW="1200px" py="20">
           {/* Team Image Section with Overlap */}
-          <VStack gap="0" mb="0" mt={{ base: "-120px", md: "-210px" }}>
+          <VStack gap="0" mb="0" mt="-210px">
             <Box borderRadius="15px" overflow="hidden" maxW="1200px" w="full" mb="0" boxShadow="0 10px 30px rgba(0,0,0,0.1)">
               <Image src="/images/about-us-team-768x354.webp" alt="Team" w="full" objectFit="cover" />
             </Box>
@@ -59,7 +58,7 @@ export default function AboutPage() {
           </VStack>
 
           {/* Main Content Section */}
-          <VStack gap="8" textAlign="center" py={{ base: "12", md: "20" }}>
+          <VStack gap="8" textAlign="center" py="20">
             <Heading fontSize="2xl" fontWeight="700" color="black">
               Quisque Scelerisque Nisi Sodales
             </Heading>
@@ -68,32 +67,32 @@ export default function AboutPage() {
             </Heading>
 
             {/* Stats Section */}
-            <HStack gap={{ base: 6, md: 12 }} justify="center" py="8" wrap="wrap">
+            <HStack gap="12" justify="center" py="8">
               {[
                 { number: "3,000", label: "BRANDS SOLD" },
                 { number: "2,500", label: "HAPPY CLIENTS" },
                 { number: "100%", label: "SATISFACTION RATE" }
               ].map((stat) => (
                 <VStack key={stat.label} gap="2">
-                  <Heading fontSize={{ base: "2xl", md: "3xl" }} fontWeight="700" color="#633af3">{stat.number}</Heading>
-                  <Text fontSize={{ base: "10px", md: "xs" }} fontWeight="600" color="gray.600" letterSpacing="0.1em">{stat.label}</Text>
+                  <Heading fontSize="3xl" fontWeight="700" color="#633af3">{stat.number}</Heading>
+                  <Text fontSize="xs" fontWeight="600" color="gray.600" letterSpacing="0.1em">{stat.label}</Text>
                 </VStack>
               ))}
             </HStack>
 
             {/* Description */}
-            <Text fontSize={{ base: "sm", md: "sm" }} color="gray.600" maxW="600px" lineHeight="1.8" px={{ base: 4, md: 0 }}>
+            <Text fontSize="sm" color="gray.600" maxW="600px" lineHeight="1.8">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
             </Text>
 
             {/* CTA Buttons */}
-            <HStack gap={{ base: 4, md: 6 }} pt="4" wrap="wrap" justify="center">
+            <HStack gap="6" pt="4">
               <Button
                 bg="black"
                 color="white"
-                px={{ base: 6, md: 8 }}
-                py={{ base: 2, md: 2 }}
-                fontSize={{ base: "sm", md: "sm" }}
+                px="8"
+                py="2"
+                fontSize="sm"
                 fontWeight="600"
                 borderRadius="6px"
                 _hover={{ bg: "gray.800" }}
@@ -104,9 +103,9 @@ export default function AboutPage() {
                 bg="white"
                 color="black"
                 border="2px solid black"
-                px={{ base: 6, md: 8 }}
-                py={{ base: 2, md: 2 }}
-                fontSize={{ base: "sm", md: "sm" }}
+                px="8"
+                py="2"
+                fontSize="sm"
                 fontWeight="600"
                 borderRadius="6px"
                 _hover={{ bg: "gray.50" }}
@@ -222,7 +221,6 @@ export default function AboutPage() {
         </Container>
       </Box>
 
-      <Footer />
     </Box>
   );
 }

@@ -1,8 +1,7 @@
 import { Box, Container, Flex, Heading, Text, SimpleGrid, VStack, Image, Button, Stack, chakra } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
-import { Footer } from "@components/shared/Footer";
-
 const ChakraRouterLink = chakra(RouterLink);
+
 const blogPosts = [
     {
         id: "blog-1",
@@ -72,7 +71,7 @@ const BlogPage = () => {
                                 BLOG
                             </Text>
                         </Flex>
-                        <Heading as="h1" fontSize={{ base: "3xl", md: "64px" }} fontWeight="800" color="white">
+                        <Heading as="h1" fontSize="64px" fontWeight="800" color="white">
                             Blog
                         </Heading>
                     </VStack>
@@ -156,7 +155,7 @@ const BlogPage = () => {
                 </Container>
             </Box>
 
-            <Footer />
+            
         </Box>
     );
 };

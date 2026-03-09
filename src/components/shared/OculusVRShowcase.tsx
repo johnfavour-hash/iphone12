@@ -18,7 +18,7 @@ export const OculusVRShowcase = () => {
             <Box maxW="900px" zIndex="2" transform={{ md: "translateX(-30px)" }}>
               <Heading
                 as="h1"
-                fontSize={{ base: "4xl", md: "6xl" }}
+                fontSize={{ base: "9xl", md: "6xl" }}
                 mb={10}
                 fontWeight="700"
                 color="white"

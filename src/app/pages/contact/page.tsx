@@ -1,6 +1,5 @@
 import { Box, Container, Flex, Heading, Text, SimpleGrid, VStack, HStack, Input, Textarea, Button, chakra } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
-import { Footer } from "@components/shared/Footer";
 import { FeaturedProducts } from "@components/shared/FeaturedProducts";
 import { NewsletterCTA } from "@components/shared/NewsletterCTA";
 import type { LucideIcon } from "lucide-react";
@@ -13,7 +12,7 @@ const ContactPage = () => {
     return (
         <Box bg="white" minH="100vh">
             {/* Dark Header Section */}
-            <Box bg="#0a0a0a" pt={{ base: "40", md: "56" }} pb={{ base: "24", md: "36" }} color="white" textAlign="center">
+            <Box bg="#0a0a0a" pt="56" pb="36" color="white" textAlign="center">
                 <Container maxW="1200px">
                     <VStack gap="6">
                         <Flex
@@ -33,7 +32,7 @@ const ContactPage = () => {
                                 CONTACT US
                             </Text>
                         </Flex>
-                        <Heading as="h1" fontSize={{ base: "3xl", md: "64px" }} fontWeight="800" color="white">
+                        <Heading as="h1" fontSize="64px" fontWeight="800" color="white">
                             Contact Us
                         </Heading>
                     </VStack>
@@ -41,7 +40,7 @@ const ContactPage = () => {
             </Box>
 
             {/* Info Cards Section - Overlapping */}
-            <Container maxW="1300px" mt={{ base: "-10", md: "-20" }} position="relative" zIndex="10">
+            <Container maxW="1300px" mt="-20" position="relative" zIndex="10">
                 <Box
                     bg="white"
                     borderRadius="12px"
@@ -141,7 +140,6 @@ const ContactPage = () => {
 
             <FeaturedProducts />
             <NewsletterCTA />
-            <Footer />
         </Box>
     );
 };
